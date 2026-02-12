@@ -1,0 +1,67 @@
+{
+  "workflow_type": "voice_receptionist",
+  "created_at": "2026-02-12T20:45:11Z",
+  "agents": [
+    {
+      "agent_id": "698e3bd1a96cf8dd37d6a88d",
+      "name": "Voice Receptionist Agent",
+      "type": "voice",
+      "node_id": "voice_receptionist_agent",
+      "has_knowledge_base": true,
+      "has_voice_config": true,
+      "has_tools": true,
+      "tools": ["GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_LIST_EVENTS"]
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "698e3bb3f5641c2d3c482f12",
+      "rag_name": "companyinformationfaqs6bez",
+      "display_name": "Company Information & FAQs",
+      "linked_to_agent": "698e3bd1a96cf8dd37d6a88d"
+    }
+  ],
+  "schedules": [
+    {
+      "schedule_id": "698e3bd7ebe6fd87d1dcc201",
+      "agent_id": "698e3bd1a96cf8dd37d6a88d",
+      "cron_expression": "* * * * *",
+      "timezone": "America/New_York",
+      "message": "Voice receptionist ready to handle incoming calls",
+      "is_active": true,
+      "description": "24/7 continuous availability"
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Inbound Call",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "voice_receptionist_agent",
+        "type": "Agent",
+        "label": "Voice Receptionist Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Call Completed",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "voice_receptionist_agent"
+      },
+      {
+        "source": "voice_receptionist_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}
